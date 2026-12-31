@@ -1,0 +1,185 @@
+/* jen-ui.css v1 — 2026-12-31 — 正本 mickey0808449-cloud.github.io/ui/，規格見 jen-knowledge/審查/2026-12-31_共用樣式表jen-ui.md */
+:root {
+  color-scheme: light;
+  --ju-bg: #f6f4ef;
+  --ju-surface: #ffffff;
+  --ju-surface2: #f1eee7;
+  --ju-line: #e4e0d6;
+  --ju-text: #1f1e1b;
+  --ju-muted: #6b675f;
+  --ju-ok: #23663f;
+  --ju-warn: #88530c;
+  --ju-bad: #ad3024;
+  --ju-accent: #2d5bd7;
+  --ju-accent-ink: #ffffff;
+  --ju-shadow: 0 8px 28px rgb(0 0 0 / 12%);
+  --ju-page: 1120px;
+  --ju-gutter: 20px;
+  --ju-font: "Noto Sans TC", -apple-system, "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --ju-fs: 15px;
+  --ju-lh: 1.6;
+  --ju-h1: 24px;
+  --ju-h2: 18px;
+  --ju-small: 13px;
+  --ju-r-card: 12px;
+  --ju-r-ctl: 8px;
+  --ju-r-tag: 6px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --ju-bg: #141413;
+  --ju-surface: #1c1c1a;
+  --ju-surface2: #242320;
+  --ju-line: #302f2b;
+  --ju-text: #ecebe6;
+  --ju-muted: #a19d94;
+  --ju-ok: #7bd19a;
+  --ju-warn: #f2b35a;
+  --ju-bad: #ff9085;
+  --ju-accent: #7ea1ff;
+  --ju-accent-ink: #141413;
+  --ju-shadow: 0 8px 28px rgb(0 0 0 / 36%);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ju-bg: #141413;
+  --ju-surface: #1c1c1a;
+  --ju-surface2: #242320;
+  --ju-line: #302f2b;
+  --ju-text: #ecebe6;
+  --ju-muted: #a19d94;
+  --ju-ok: #7bd19a;
+  --ju-warn: #f2b35a;
+  --ju-bad: #ff9085;
+  --ju-accent: #7ea1ff;
+  --ju-accent-ink: #141413;
+  --ju-shadow: 0 8px 28px rgb(0 0 0 / 36%);
+}
+
+html, body {
+  font: var(--ju-fs)/var(--ju-lh) var(--ju-font);
+  background: var(--ju-bg);
+  color: var(--ju-text);
+}
+body { margin: 0 }
+h1 { font-size: var(--ju-h1); font-weight: 600 }
+h2 { font-size: var(--ju-h2); font-weight: 600 }
+a { color: var(--ju-accent) }
+button, input, select, textarea { font: inherit }
+:focus-visible { outline: 2px solid var(--ju-accent); outline-offset: 2px }
+.ju-num, table { font-variant-numeric: tabular-nums }
+
+.ju-page {
+  box-sizing: border-box;
+  max-width: var(--ju-page);
+  margin: auto;
+  padding: 28px var(--ju-gutter) 48px;
+  padding-left: max(var(--ju-gutter), env(safe-area-inset-left));
+  padding-right: max(var(--ju-gutter), env(safe-area-inset-right));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.ju-head, .ju-row, .ju-actions, .ju-pop-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+}
+.ju-head { align-items: baseline; gap: 12px }
+.ju-head h1, .ju-card > h2:first-child { margin: 0 }
+.ju-sub { margin: 4px 0 0; font-size: var(--ju-small) }
+.ju-muted, .ju-sub, .ju-pop-row { color: var(--ju-muted) }
+.ju-actions { position: relative; margin-left: auto }
+
+.ju-btn, .ju-chip, .ju-seg button {
+  box-sizing: border-box;
+  background: var(--ju-surface);
+  color: var(--ju-text);
+  border: 1px solid var(--ju-line);
+  border-radius: var(--ju-r-ctl);
+  height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.ju-btn.is-primary {
+  background: var(--ju-accent); border-color: var(--ju-accent); color: var(--ju-accent-ink);
+}
+.ju-btn.is-small { height: 30px; font-size: var(--ju-small); padding: 0 10px }
+.ju-chip { border-radius: 999px; height: 32px }
+.ju-btn:enabled:hover, .ju-chip:enabled:hover { box-shadow: 0 0 0 1px var(--ju-accent) }
+.ju-btn:disabled, .ju-chip:disabled, .ju-seg button:disabled { opacity: .5; cursor: default }
+.ju-seg {
+  display: inline-flex; padding: 3px; border: 1px solid var(--ju-line);
+  border-radius: var(--ju-r-ctl); background: var(--ju-surface2);
+}
+.ju-seg button {
+  background: transparent; border: none; color: var(--ju-muted);
+  font-size: var(--ju-small); height: 30px; padding: 0 9px; border-radius: var(--ju-r-tag);
+}
+.ju-seg button:is([aria-pressed="true"], .is-on) {
+  color: var(--ju-text); background: var(--ju-surface); box-shadow: 0 1px 3px #0002;
+}
+.ju-card {
+  background: var(--ju-surface); border: 1px solid var(--ju-line);
+  border-radius: var(--ju-r-card); padding: 20px;
+}
+.ju-card.is-tight { padding: 14px }
+.ju-tag {
+  display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: var(--ju-r-tag);
+  background: var(--ju-surface2); color: var(--ju-muted);
+}
+.ju-chip:is([aria-pressed="true"], .is-on) { border-color: var(--ju-accent) }
+.ju-chip:is([aria-pressed="true"], .is-on), .ju-tag.is-accent { color: var(--ju-accent) }
+.ju-tag.is-ok { color: var(--ju-ok) }
+.ju-tag.is-warn { color: var(--ju-warn) }
+.ju-tag.is-bad { color: var(--ju-bad) }
+.ju-chip:is([aria-pressed="true"], .is-on), .ju-tag:is(.is-accent,.is-ok,.is-warn,.is-bad) {
+  background: color-mix(in srgb, currentColor 12%, var(--ju-surface));
+}
+.ju-input, .ju-select, .ju-textarea {
+  box-sizing: border-box; max-width: 100%; height: 38px; padding: 6px 10px;
+  border-radius: var(--ju-r-ctl); border: 1px solid var(--ju-line);
+  background: var(--ju-surface); color: var(--ju-text); font-size: 15px;
+}
+.ju-textarea { min-height: 38px; resize: vertical }
+.ju-input::placeholder, .ju-textarea::placeholder { color: var(--ju-muted); opacity: 1 }
+.ju-table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left }
+.ju-table th { font-size: var(--ju-small); color: var(--ju-muted); text-align: inherit }
+.ju-table :is(th,td) { padding: 8px 4px; border-bottom: 1px solid var(--ju-line) }
+.ju-table .ju-num { text-align: right }
+.ju-pop {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 10;
+  box-sizing: border-box; width: 280px; max-width: calc(100vw - 2 * var(--ju-gutter));
+  background: var(--ju-surface); border-radius: var(--ju-r-card);
+  border: 1px solid var(--ju-line); box-shadow: var(--ju-shadow); padding: 16px;
+}
+.ju-pop[hidden] { display: none }
+.ju-pop-row { justify-content: space-between; font-size: var(--ju-small) }
+.ju-pop-row + .ju-pop-row { margin-top: 12px }
+
+@media (max-width: 720px) {
+  :root { --ju-gutter: 16px; --ju-h1: 22px }
+  .ju-head { flex-direction: column; align-items: stretch }
+  .ju-actions { margin-left: 0; justify-content: flex-end }
+}
+@media (max-width: 520px) {
+  :root { --ju-fs: 14.5px }
+  .ju-btn { min-width: 0; padding-inline: 10px }
+}
+
+/* WCAG 對比（:1），淺色 | 深色。原底依序 bg / surface / surface2。
+12% 淡底為字色混入 surface（accent 含選取 chip 與標籤）。
+停用控制項依規格半透明，屬 WCAG 豁免。
+text 原底 | 15.17 / 16.67 / 14.39 | 15.44 / 14.30 / 13.17
+muted 原底 | 5.12 / 5.63 / 4.86 | 6.82 / 6.31 / 5.81
+ok 原底 | 6.28 / 6.90 / 5.95 | 10.03 / 9.29 / 8.55
+ok 12% 淡底 | 5.79 | 7.26
+warn 原底 | 5.81 / 6.38 / 5.51 | 9.98 / 9.24 / 8.51
+warn 12% 淡底 | 5.35 | 7.24
+bad 原底 | 5.92 / 6.51 / 5.62 | 8.41 / 7.79 / 7.17
+bad 12% 淡底 | 5.37 | 6.29
+accent 原底 | 5.32 / 5.85 / 5.05 | 7.40 / 6.85 / 6.31
+accent 12% 淡底 | 4.91 | 5.61
+accent-ink / accent | 5.85 | 7.40
+*/

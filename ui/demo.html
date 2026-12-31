@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>jen-ui 展示</title>
+<script>
+try {
+  const theme = localStorage.getItem("demo-theme");
+  if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+} catch {}
+</script>
+<link rel="stylesheet" href="jen-ui.css?v=1">
+<style>
+section > h2:first-child { margin-bottom: 14px }
+.songs, #tokens { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:12px }
+.songs article { background:var(--ju-surface2); border-radius:var(--ju-r-ctl); padding:16px }
+.songs strong { display:block; font-size:var(--ju-h2); margin:8px 0 }
+.entry { justify-content:space-between }
+.entry p { margin:6px 0 }
+#tokens { font-size:var(--ju-small); overflow-wrap:anywhere }
+#tokens i { display:inline-block; width:20px; height:20px; border:1px solid var(--ju-line); border-radius:6px; vertical-align:middle; margin-right:8px }
+#tokens span { display:block }
+</style>
+</head>
+<body>
+<main class="ju-page">
+  <header class="ju-head">
+    <div>
+      <h1>jen-ui 展示</h1>
+      <p class="ju-sub">切換主題，比較元件在淺色與深色背景上的外觀。</p>
+    </div>
+    <div class="ju-actions">
+      <button class="ju-btn" id="display" aria-expanded="false" aria-controls="theme-options">顯示設定</button>
+      <div class="ju-pop" id="theme-options" hidden>
+        <div class="ju-pop-row">主題
+          <div class="ju-seg" role="group" aria-label="主題">
+            <button data-mode="system">跟系統</button>
+            <button data-mode="light">淺色</button>
+            <button data-mode="dark">深色</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+    {
+      const toggle = document.getElementById("display");
+      const options = document.getElementById("theme-options");
+      const root = document.documentElement;
+      function showOptions(open) {
+        options.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+        for (const button of options.querySelectorAll("[data-mode]")) {
+          button.setAttribute("aria-pressed", String(button.dataset.mode === (root.dataset.theme || "system")));
+        }
+      }
+      toggle.addEventListener("click", () => showOptions(options.hidden));
+      options.addEventListener("click", event => {
+        const mode = event.target.dataset.mode;
+        if (!mode) return;
+        if (mode === "system") delete root.dataset.theme;
+        else root.dataset.theme = mode;
+        try { localStorage.setItem("demo-theme", mode); } catch {}
+        showOptions(false);
+        toggle.focus();
+      });
+    }
+    </script>
+  </header>
+  <section class="ju-card">
+    <h2>按鈕</h2>
+    <div class="ju-row">
+      <button class="ju-btn">一般</button>
+      <button class="ju-btn is-primary">主要</button>
+      <button class="ju-btn is-small">小按鈕</button>
+      <button class="ju-btn" disabled>停用</button>
+    </div>
+  </section>
+  <section class="ju-card">
+    <h2>篩選</h2>
+    <div class="ju-row">
+      <button class="ju-chip" aria-pressed="true">全部</button>
+      <button class="ju-chip" aria-pressed="false">永豐大戶</button>
+      <button class="ju-chip" aria-pressed="false">國泰蝦皮</button>
+    </div>
+  </section>
+  <section class="ju-card">
+    <h2>分段控制</h2>
+    <div class="ju-seg" role="group" aria-label="期間">
+      <button aria-pressed="true">本週</button><button aria-pressed="false">本月</button><button aria-pressed="false">全年</button>
+    </div>
+  </section>
+  <section class="ju-card">
+    <h2>標籤</h2>
+    <div class="ju-row">
+      <span class="ju-tag">一般</span><span class="ju-tag is-accent">本週新增</span>
+      <span class="ju-tag is-ok">已完成</span><span class="ju-tag is-warn">即將到期</span><span class="ju-tag is-bad">已逾期</span>
+    </div>
+  </section>
+  <section class="ju-card">
+    <h2>表單</h2>
+    <div class="ju-row">
+      <input class="ju-input" aria-label="活動名稱" placeholder="活動名稱">
+      <select class="ju-select" aria-label="卡別"><option>所有卡別</option><option>永豐大戶</option></select>
+      <textarea class="ju-textarea" style="height:72px" aria-label="備註" placeholder="輸入備註"></textarea>
+    </div>
+  </section>
+  <section class="ju-card">
+    <h2>每月支出</h2>
+    <table class="ju-table">
+      <thead><tr><th>項目</th><th class="ju-num">金額</th><th class="ju-num">月增率</th></tr></thead>
+      <tbody>
+        <tr><td>餐飲</td><td class="ju-num">$8,620</td><td class="ju-num" style="color:var(--ju-bad)">+6.2%</td></tr>
+        <tr><td>交通</td><td class="ju-num">$1,280</td><td class="ju-num" style="color:var(--ju-ok)">−3.5%</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="ju-card">
+    <h2>信用卡登錄</h2>
+    <div class="ju-row entry">
+      <div><div class="ju-row"><span class="ju-tag is-accent">永豐大戶</span><strong>週末指定通路加碼</strong></div>
+      <p class="ju-muted">每月登錄一次，消費滿額享額外回饋。</p></div>
+      <div class="ju-row"><button class="ju-btn is-small is-primary">已登錄</button><button class="ju-btn is-small">不需要</button></div>
+    </div>
+  </section>
+  <section class="ju-card">
+    <h2>我的歌單</h2>
+    <div class="songs">
+      <article><span class="ju-muted">01</span><strong>晨光散步</strong>18 首歌</article>
+      <article><span class="ju-muted">02</span><strong>午後窗景</strong>24 首歌</article>
+      <article><span class="ju-muted">03</span><strong>深夜電台</strong>12 首歌</article>
+    </div>
+  </section>
+  <section class="ju-card">
+    <h2>目前的樣式變數</h2>
+    <div id="tokens"></div>
+  </section>
+</main>
+<script>
+const names = "bg surface surface2 line text muted ok warn bad accent accent-ink page gutter font fs lh h1 h2 small r-card r-ctl r-tag shadow".split(" ");
+function renderTokens() {
+  const style = getComputedStyle(document.documentElement);
+  document.getElementById("tokens").replaceChildren(...names.map(name => {
+    const key = "--ju-" + name;
+    const value = style.getPropertyValue(key).trim();
+    const cell = document.createElement("div");
+    const sample = document.createElement("i");
+    if (value.startsWith("#")) sample.style.background = value;
+    if (name === "shadow") sample.style.boxShadow = value;
+    if (name.startsWith("r-")) sample.style.borderRadius = value;
+    const label = document.createElement("span");
+    label.className = "ju-muted";
+    label.textContent = value;
+    cell.append(sample, key, label);
+    return cell;
+  }));
+}
+document.querySelectorAll("section button[aria-pressed]").forEach(button => {
+  button.onclick = () => {
+    for (const item of button.parentElement.children) item.setAttribute("aria-pressed", item === button);
+  };
+});
+document.getElementById("theme-options").addEventListener("click", renderTokens);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderTokens);
+window.addEventListener("resize", renderTokens);
+renderTokens();
+</script>
+</body>
+</html>
