@@ -93,6 +93,7 @@ button, input, select, textarea { font: inherit }
 
 .ju-btn, .ju-chip, .ju-seg button {
   box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
   background: var(--ju-surface);
   color: var(--ju-text);
   border: 1px solid var(--ju-line);
